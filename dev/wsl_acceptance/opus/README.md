@@ -14,6 +14,42 @@ The service Python must already exist at `/opt/apps/LMX/.venv/lmx-dev/bin/python
 | `wsl_case_log.sh RUN CASE` | The ASan or UBSan error, the free site and the tail of one case's `execute.log`. |
 | `wsl_prune_runs.sh` | Deletes `program` and `translated.c` of all but the newest three runs; reports and logs stay. A run leaves about 3 GB, and the WSL disk image (`ext4.vhdx`) does not shrink by itself. |
 
+## Recreate the source-check configuration
+
+After removing generated `build/`, recreate `build/lmx_dev/config.json` from the WSL clone root before running `wsl_draft_acceptance.sh`. This Python-only command writes the configuration and starts no check, compiler, or LMX program. It refuses to overwrite an existing config and does not create a permit file:
+
+```bash
+cd /opt/apps/LMX
+.venv/lmx-dev/bin/python -B - <<'PY'
+from pathlib import Path
+import json
+
+root = Path.cwd().resolve()
+if not (root / "lmx-dev/bootstrap/check_kernel_draft.py").is_file():
+    raise SystemExit("run from the LMX clone root")
+work = root / "build/lmx_dev"
+config = {
+    "version": 1,
+    "runs": str(work / "runs"),
+    "lock": str(work / "machine.lock.d"),
+    "permit": str(work / "compiler-permit.json"),
+    "busy_markers": [str(work / "docs-check.running"), str(work / "quiet.running")],
+    # Values selected for the current WSL host; adjust for another machine.
+    "memory_start_mb": 2500,
+    "memory_floor_mb": 600,
+    "bootstrapSourceChecks": {"enabled": True, "keepRuns": 3},
+}
+target = work / "config.json"
+work.mkdir(parents=True, exist_ok=True)
+with target.open("x", encoding="utf-8") as output:
+    json.dump(config, output, ensure_ascii=False, indent=2)
+    output.write("\n")
+print(target)
+PY
+```
+
+The 2500 MiB start threshold was chosen for this host's heavy runs; the 600 MiB floor came from the older W3 profile. Neither is a project-wide requirement or a measured optimum. `keepRuns=3` is the service default. `check_kernel_draft.py` explicitly keeps up to 60 of its own acceptance runs, so this setting does not cap that full acceptance run.
+
 Start from PowerShell, with `$s` the folder of these scripts as a `/mnt/c/...` path:
 
 ```powershell

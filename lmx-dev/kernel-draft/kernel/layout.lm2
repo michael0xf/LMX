@@ -557,6 +557,8 @@ layout:
     CallbackFields:
         @@: entry
         @@: argument
+        @@: owner
+        @@: root_token
         @int: status
     RetentionVisitFields:
         @@: value

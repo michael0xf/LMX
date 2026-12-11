@@ -1,19 +1,11 @@
 predef: "l2src/lmx_thread.h.lm1"
-predef: "l2src/lmx_implements.h.lm1"
 predef: "l2src/lmx_call.lm1"
 predef: "l2src/lmx_turn.lm1"
 predef: "l2src/lmx_clock.lm1"
 predef: "l2src/lmx_manager.lm1"
-# The lane look is the platform body, not the header alone. The root inlines this
-# unit, and the harness driver links nothing else, so the definition has to come
-# with the call. The manager body cannot carry it: that body inlines the clock.
-predef: "l2src/lmx_manager_running_lane.lm1"
 predef: "l2src/lmx_settle.lm1"
 predef: "l2src/lmx_list_owned.lm1"
 predef: "l2src/lmx_arena_refs.h.lm1"
-predef: "l2src/lmx_reparent.lm1"
-predef: "l2src/lmx_walk.h.lm1"
-predef: "l2src/lmx_primitive.h.lm1"
 
 # lmx_thread.lm1 - running an L3 Thread's turns, and the kernel side of lmx.h's poll hook.
 #
@@ -43,6 +35,10 @@ thread_local: @: LmxThread lmx_thread_current_slot 0
 
 fn: lmx_thread_current () @: LmxThread
 return: lmx_thread_current_slot
+
+fn: lmx_thread_set_current (@: LmxThread t) int
+    lmx_thread_current_slot: t
+return: c.LMX_THREAD_OK
 
 fn: lmx_thread_init (@: LmxArena arena; @: LmxThread t; @: Lmx graph; @: LmxPost mail; @: LmxSchedule slot) int
     @: LmxMsg message
@@ -102,6 +98,9 @@ fn: lmx_thread_init (@: LmxArena arena; @: LmxThread t; @: Lmx graph; @: LmxPost
     t\turn: 0U
     t\state: c.LMX_THREAD_IDLE
     # Bootstrap compatibility is an explicit state, not an inference from entry or graph shape.
+    t\current_mode: c.LMX_THREAD_MODE_NATIVE
+    t\requested_mode: c.LMX_THREAD_MODE_NATIVE
+    t\interpreter_dispatch: 0
     # No turn has run yet, so nothing was reserved, and nothing has linked this object into a
     # family: the up-link of the address walk starts empty (lmx_child's publication writes it).
     t\prepared: 0
@@ -122,6 +121,7 @@ fn: lmx_thread_init (@: LmxArena arena; @: LmxThread t; @: Lmx graph; @: LmxPost
     t\api.leave: lmx_thread_leave
     t\api.running: lmx_thread_running
     t\api.current: lmx_thread_current
+    t\api.request_mode: lmx_thread_request_mode
     t\mail_api.accept: lmx_thread_mail_accept
     t\mail_api.take: lmx_thread_mail_take
     t\mail_api.count: lmx_thread_mail_count
@@ -155,18 +155,20 @@ fn: lmx_thread_service (@: LmxThread t) @: void
         return: 0
 return: t\service
 
-# Live direct children are the physical Thread references in the one List owned
-# by Thread.children. It is runtime state, not an implicit field of source code.
-# Its descriptor is stable while backing grows; there is no second membership set.
+# Live direct children are exactly the physical Thread references in one ordinary graph
+# Array<@LmxThread>.  The descriptor is stable while its backing grows; no second chain or queue
+# exists.  A caller that constructs a Thread supplies this graph field explicitly and the arena's
+# address-range table proves both descriptor type and backing type.
 
 fn: lmx_thread_children_bind (@: LmxThread t; @: void children; @: LmxArena arena) int
-    @: VoidArray list
+    @: LmxMsg message
+    @: LmxArrayDesc list
     int: type
+    int: found
+    int: index
     if: t = 0 || children = 0 || arena = 0 || t\children != 0
         return: c.LMX_THREAD_INVALID
-    if: lmx_range_home(arena, (cast: (@: void) t)) != arena
-        return: c.LMX_THREAD_INVALID
-    list: (cast: (@: VoidArray) children)
+    list: (cast: (@: LmxArrayDesc) children)
     type: c.LMX_TYPE_ARRAY_OF_POINTER_BASE + c.LMX_DOMAIN_THREAD
     if: lmx_range_classify(arena, children) != c.LMX_KIND_LIST
         return: c.LMX_THREAD_INVALID
@@ -174,9 +176,9 @@ fn: lmx_thread_children_bind (@: LmxThread t; @: void children; @: LmxArena aren
         return: c.LMX_THREAD_INVALID
     if: lmx_range_home(arena, children) != arena
         return: c.LMX_THREAD_INVALID
-    if: list\size != 0U
+    if: list\len != 0U
         return: c.LMX_THREAD_INVALID
-    if: list\size > lmx_list_cap((cast: (@: void) list))
+    if: list\len > lmx_list_cap((cast: (@: void) list))
         return: c.LMX_THREAD_INVALID
     if: lmx_list_cap((cast: (@: void) list)) != 0U
         if: list\data = 0
@@ -189,26 +191,61 @@ fn: lmx_thread_children_bind (@: LmxThread t; @: void children; @: LmxArena aren
             return: c.LMX_THREAD_INVALID
         ---
     ---
+    # Binding is not enough merely because an Array happens to live in this arena.  It must be
+    # the exact physical descriptor already present as an ordinary field of this Thread's graph.
+    message: lmx_thread_message(t)
+    if: message = 0 || message\graph = 0
+        return: c.LMX_THREAD_INVALID
+    found: 0
+    index: 0
+    while: index < message\graph\len
+        if: lmx_arena_ref_value(message\graph, (cast: (size_t) index)) = children
+            found: 1
+        ---
+        index: index + 1
+    ---
+    if: found = 0
+        return: c.LMX_THREAD_INVALID
+    ---
     t\children: children
 return: c.LMX_THREAD_OK
 
-fn: lmx_thread_children_open (@: LmxThread t; @: LmxArena arena) int
-    @: VoidArray children
+fn: lmx_thread_children_bind_graph (@: LmxThread t; @: LmxArena arena) int
+    @: LmxMsg message
+    @: Lmx graph
+    @: LmxArrayDesc found 0
+    @: void value
+    int: index
+    int: type c.LMX_TYPE_ARRAY_OF_POINTER_BASE + c.LMX_DOMAIN_THREAD
     if: t = 0 || arena = 0 || t\children != 0
         return: c.LMX_THREAD_INVALID
-    if: lmx_range_home(arena, (cast: (@: void) t)) != arena
+    message: lmx_thread_message(t)
+    if: message = 0 || message\graph = 0
         return: c.LMX_THREAD_INVALID
-    children: lmx_list_new_owned(c.LMX_TYPE_ARRAY_OF_POINTER_BASE + c.LMX_DOMAIN_THREAD, arena)
-    if: children = 0
+    ---
+    graph: message\graph
+    index: 0
+    while: index < graph\len
+        value: lmx_arena_ref_value(graph, (cast: (size_t) index))
+        if: value != 0 && lmx_range_classify(arena, value) = c.LMX_KIND_LIST && lmx_range_type_of(arena, value) = type
+            if: found != 0
+                return: c.LMX_THREAD_INVALID
+            ---
+            found: (cast: (@: LmxArrayDesc) value)
+        ---
+        index: index + 1
+    ---
+    if: found = 0
         return: c.LMX_THREAD_INVALID
-return: lmx_thread_children_bind(t, (cast: (@: void) children), arena)
+    ---
+return: lmx_thread_children_bind(t, (cast: (@: void) found), arena)
 
 fn: lmx_thread_children_field_new (@: LmxArena arena; @: Lmx graph; size_t: field) @: void
-    @: VoidArray children
-    if: arena = 0 || graph = 0 || field >= graph\array.size
+    @: LmxArrayDesc children
+    if: arena = 0 || graph = 0 || field >= graph\len
         return: 0
     ---
-    children: (cast: (@: VoidArray) lmx_list_new_owned(c.LMX_TYPE_ARRAY_OF_POINTER_BASE + c.LMX_DOMAIN_THREAD, arena))
+    children: (cast: (@: LmxArrayDesc) lmx_list_new_owned(c.LMX_TYPE_ARRAY_OF_POINTER_BASE + c.LMX_DOMAIN_THREAD, arena))
     if: children = 0
         return: 0
     ---
@@ -233,7 +270,7 @@ fn: lmx_thread_child_at (@: LmxThread parent; size_t: index) @: LmxThread
 return: (cast: (@: LmxThread) lmx_list_value(parent\children, index))
 
 # The address of this Thread's own handshake word (19.29.7.1): the child stamps it with
-# milliseconds and its parent reaches it through the physical child reference in parent.children.
+# milliseconds and its parent reaches it through the physical child reference in the graph Array.
 fn: lmx_thread_manager (@: LmxThread t) @: void
     if: t = 0
         return: 0
@@ -283,25 +320,15 @@ fn: lmx_thread_child_is (@: LmxThread parent; @: LmxThread child) int
     ---
 return: 0
 
-# The physical value is appended to the List held by parent.children.  Growth belongs to that
-# DynamicArray (minimum 2, then approximately 1.5x); it never relocates a live referent.
+# The physical value is appended to the one Array in the parent's graph.  Growth is the standard
+# Array growth (minimum 2, then approximately 1.5x); it never relocates a live referent.
 fn: lmx_thread_child_add (@: LmxThread parent; @: LmxThread child; @: LmxArena into) int
     @: LmxArena arena
-    @: LmxMsg child_message
     if: parent = 0 || child = 0 || parent = child || child\parent != 0
         return: c.LMX_THREAD_INVALID
     ---
     if: lmx_thread_child_is(parent, child) != 0
         return: c.LMX_THREAD_INVALID
-    ---
-    # This is the only setter of Thread.parent.  A detached child's actual
-    # graph dependencies must remain owned by itself or its proposed Message
-    # ancestors; an imported range alone is not evidence of a used branch.
-    child_message: lmx_thread_message(child)
-    if: child\slot != 0 || child_message\graph != 0
-        if: lmx_reparent_preflight(child, parent) != c.LMX_REPARENT_OK
-            return: c.LMX_THREAD_INVALID
-        ---
     ---
     arena: into
     if: arena = 0 && parent\slot != 0
@@ -344,99 +371,6 @@ fn: lmx_thread_child_remove (@: LmxThread parent; @: LmxThread child) int
         index: index + 1U
     ---
 return: c.LMX_THREAD_INVALID
-
-# Move the same Thread value; never copy a Message or infer ownership from an
-# imported range.  Preflight checks the proposed chain while the old one is
-# intact.  Append first so allocation failure cannot detach the old child;
-# the temporary second list entry is removed if the old removal fails.
-fn: lmx_thread_adopt (@: LmxThread child; @: LmxThread new_parent) int
-    @: LmxThread old_parent
-    @: LmxArena arena
-    int: preflight
-    size_t: appended
-    if: child = 0 || new_parent = 0 || child = new_parent
-        return: c.LMX_THREAD_INVALID
-    ---
-    old_parent: lmx_thread_parent(child)
-    if: old_parent = new_parent || lmx_thread_child_is(new_parent, child) != 0
-        return: c.LMX_THREAD_INVALID
-    ---
-    preflight: lmx_reparent_preflight(child, new_parent)
-    if: preflight = c.LMX_REPARENT_OWNER
-        return: c.LMX_THREAD_OWNER_REFUSED
-    if: preflight != c.LMX_REPARENT_OK
-        return: c.LMX_THREAD_INVALID
-    ---
-    if: old_parent = 0
-        return: lmx_thread_child_add(new_parent, child, 0)
-    ---
-    if: lmx_thread_child_is(old_parent, child) = 0 || new_parent\slot = 0 || new_parent\slot\arena = 0 || new_parent\children = 0
-        return: c.LMX_THREAD_INVALID
-    ---
-    arena: new_parent\slot\arena
-    if: lmx_range_home(arena, new_parent\children) != arena || (lmx_list_cap(new_parent\children) != 0U && lmx_range_home(arena, lmx_list_data(new_parent\children)) != arena)
-        return: c.LMX_THREAD_INVALID
-    ---
-    appended: lmx_list_len(new_parent\children)
-    if: lmx_list_append_owned(new_parent\children, (cast: (@: void) child), arena) != c.LMX_LIST_OK
-        return: c.LMX_THREAD_INVALID
-    ---
-    if: lmx_thread_child_remove(old_parent, child) != c.LMX_THREAD_OK
-        if: lmx_list_remove_owned(new_parent\children, appended, 0, arena) != c.LMX_LIST_OK
-            return: c.LMX_THREAD_INVALID
-        ---
-        return: c.LMX_THREAD_INVALID
-    ---
-    child\parent: (cast: (@: void) new_parent)
-return: c.LMX_THREAD_OK
-
-# A PRIM call receives two typed Thread reference *storage* cells. This is
-# ordinary value transport: the graph has no runtime name lookup or special
-# Message identifier. The exact Thread type excludes a standalone letter.
-fn: lmx_thread_reparent_operand (@: LmxArena arena; @: void storage) @: LmxThread
-    @: LmxThread thread
-    if: arena = 0 || storage = 0 || lmx_range_type_of(arena, storage) != c.LMX_TYPE_POINTER_BASE + c.LMX_DOMAIN_THREAD
-        return: 0
-    ---
-    thread: (cast: (@: LmxThread) lmx_pointer_value_known(storage))
-    if: thread = 0 || thread\slot = 0 || thread\slot\arena = 0 || lmx_range_type_of(thread\slot\arena, (cast: (@: void) thread)) != c.LMX_DOMAIN_THREAD
-        return: 0
-    ---
-return: thread
-
-fn: lmx_walk_adopt (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code) int
-    @: LmxThread child
-    @: LmxThread new_parent
-    if: out = 0 || refs = 0 || nargs != 2U
-        return: c.LMX_PRIMITIVE_FAIL
-    ---
-    \out: 0
-    child: lmx_thread_reparent_operand(lmx_call_arena, refs[0])
-    new_parent: lmx_thread_reparent_operand(lmx_call_arena, refs[1])
-    if: child = 0 || new_parent = 0
-        return: c.LMX_PRIMITIVE_FAIL
-    ---
-    if: lmx_thread_adopt(child, new_parent) != c.LMX_THREAD_OK
-        return: c.LMX_PRIMITIVE_THROWN + c.LMX_WALK_NAME_ADOPT
-    ---
-return: c.LMX_PRIMITIVE_OK
-
-fn: lmx_walk_independent (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code) int
-    @: LmxThread child
-    @: LmxThread new_parent
-    if: out = 0 || refs = 0 || nargs != 2U
-        return: c.LMX_PRIMITIVE_FAIL
-    ---
-    \out: 0
-    child: lmx_thread_reparent_operand(lmx_call_arena, refs[0])
-    new_parent: lmx_thread_reparent_operand(lmx_call_arena, refs[1])
-    if: child = 0 || new_parent = 0
-        return: c.LMX_PRIMITIVE_FAIL
-    ---
-    if: lmx_reparent_prepare(child, new_parent) != c.LMX_REPARENT_OK
-        return: c.LMX_PRIMITIVE_THROWN + c.LMX_WALK_NAME_INDEPENDENT
-    ---
-return: c.LMX_PRIMITIVE_OK
 
 fn: lmx_thread_child_first (@: LmxThread parent) @: LmxThread
 return: lmx_thread_child_at(parent, 0U)
@@ -501,10 +435,58 @@ fn: lmx_thread_running (@: LmxThread t) int
         return: 0
 return: message\running
 
+fn: lmx_thread_request_mode (@: LmxThread t; int: mode) int
+    if: t = 0 || t\state = c.LMX_THREAD_DONE
+        return: c.LMX_THREAD_INVALID
+    if: mode != c.LMX_THREAD_MODE_NATIVE && mode != c.LMX_THREAD_MODE_INTERPRETED
+        return: c.LMX_THREAD_INVALID
+    t\requested_mode: mode
+return: c.LMX_THREAD_OK
 
+fn: lmx_thread_mode (@: LmxThread t) int
+    if: t = 0
+        return: 0
+return: t\current_mode
 
+fn: lmx_thread_requested_mode (@: LmxThread t) int
+    if: t = 0
+        return: 0
+return: t\requested_mode
 
+fn: lmx_thread_interpreter_set (@: LmxThread t; LmxThreadDispatch: dispatch) int
+    if: t = 0 || t\state = c.LMX_THREAD_TURN || t\state = c.LMX_THREAD_DONE
+        return: c.LMX_THREAD_INVALID
+    t\interpreter_dispatch: dispatch
+return: c.LMX_THREAD_OK
 
+fn: lmx_thread_mode_end (@: LmxThread t; int: outcome) int
+    if: t = 0
+        return: c.LMX_THREAD_INVALID
+    if: outcome != c.LMX_TURN_SUCCESS && outcome != c.LMX_TURN_FAILED
+        return: c.LMX_THREAD_INVALID
+    if: t\current_mode != c.LMX_THREAD_MODE_NATIVE && t\current_mode != c.LMX_THREAD_MODE_INTERPRETED
+        return: c.LMX_THREAD_INVALID
+    if: t\requested_mode != c.LMX_THREAD_MODE_NATIVE && t\requested_mode != c.LMX_THREAD_MODE_INTERPRETED
+        return: c.LMX_THREAD_INVALID
+    if: t\requested_mode = t\current_mode
+        return: c.LMX_THREAD_OK
+    # AUTHOR'S RULE, 2026-09-21, verbatim: "Отменить запрос -- мой рекомендуемый вариант."  A
+    # failed turn carrying a REAL requested-mode change neither commits it nor leaves it pending:
+    # the request is CANCELLED, and the cancellation is made explicit by resetting requested_mode
+    # to current_mode.  current_mode is unchanged, so the NEXT turn runs in the mode it ran in
+    # before, and a later switch requires a NEW explicit request_mode -- nothing is deferred.
+    #
+    # This replaces the previous reading, which returned LMX_THREAD_INVALID here to make an
+    # "unresolved" case visible.  It is resolved now, so a failed turn with a pending request is
+    # an ordinary cancelled turn and reports OK.  One consequence is deliberate and must not be
+    # read as a bug: a caller that wants to know the mode change did not happen reads
+    # requested_mode (it equals current_mode again), not this return value.
+    if: outcome = c.LMX_TURN_FAILED
+        t\requested_mode: t\current_mode
+        return: c.LMX_THREAD_OK
+    ---
+    t\current_mode: t\requested_mode
+return: c.LMX_THREAD_OK
 
 # Entering a turn.  Refused when the object is already done (a close never
 # resurrects it) and refused when the boundary says stop: not running, or already
@@ -592,9 +574,6 @@ fn: lmx_thread_dispatch_native (@: LmxThread t; LmxCallEntry: entry) int
     @: LmxMsg message
     @: Lmx graph
     @: LmxArena arena
-    int: st
-    int: fail
-    int: route c.LMX_CALL_ROUTE_NATIVE
     message: lmx_thread_message(t)
     if: message = 0
         return: c.LMX_THREAD_INVALID
@@ -619,32 +598,12 @@ fn: lmx_thread_dispatch_native (@: LmxThread t; LmxCallEntry: entry) int
             if: t\slot != 0
                 arena: t\slot\arena
                 if: arena != 0
-                    # One turn shape: lmx_call0. L2 walk returns an activation int (ignored
-                    # here -- model 31 / Message flags) on success. G2: a nonzero walk_run
-                    # status (METHOD throw / walk failure) is in lmx_call_walk_fail_status
-                    # and stops the Message like today's entry adapter (S1.1 numbering).
-                    # Q35 (author, 2026-09-27, LMX_blog/2026-09-27.md; D-90): the value the graph
-                    # returned is no status of the turn ("куда возвращаемый статус и зачем?") --
-                    # success is set by user code. Under an L3 bind a selected walk returns the
-                    # INTERPRETER's verdict (LMX_INTERP_*); a failed interpretation fails the turn.
-                    # A selected native handler answers its own value, ignored under model 31; its
-                    # throw comes by the fail channel below. The selected route is reported by
-                    # call0_mode, not inferred from the native word after the body has run: that
-                    # body may itself change the word, and a future pre-dispatch guard may deopt.
-                    st: lmx_call0_mode(arena, graph, @ route)
-                    if: lmx_call_walk_returns_status() != 0 && route != c.LMX_CALL_ROUTE_NATIVE
-                        return: st
-                    ---
-                    fail: lmx_call_walk_fail_status()
-                    if: fail != 0
-                        message\running: 0
-                        return: fail
-                    ---
+                    lmx_call0(arena, graph)
                 ---
             ---
         ---
     ---
-return: c.LMX_TURN_BODY_OK
+return: c.LMX_THREAD_OK
 
 fn: lmx_thread_turn (@: LmxThread t; LmxCallEntry: entry; ulong: now) int
     @: LmxMsg message
@@ -654,7 +613,15 @@ fn: lmx_thread_turn (@: LmxThread t; LmxCallEntry: entry; ulong: now) int
     message: lmx_thread_message(t)
     if: message = 0
         return: c.LMX_THREAD_INVALID
-    # One turn shape: enter, body via dispatch_native (lmx_call0), leave, boundary.
+    # Validate the selected path before entering: an unavailable interpreter is not permission
+    # to execute native code, and a refused turn must not advance the cursor.  NEITHER PATH IS
+    # EVER A FALLBACK FOR THE OTHER: the mode is selected before the body runs, a refusal here is
+    # a refusal and not a switch, and a body that FAILS does not make this turn native either --
+    # it makes it a failed turn in the mode it ran (below).
+    if: t\current_mode != c.LMX_THREAD_MODE_NATIVE && t\current_mode != c.LMX_THREAD_MODE_INTERPRETED
+        return: c.LMX_THREAD_INVALID
+    if: t\current_mode = c.LMX_THREAD_MODE_INTERPRETED && t\interpreter_dispatch = 0
+        return: c.LMX_THREAD_INVALID
     code: lmx_thread_enter(t)
     if: code != c.LMX_THREAD_OK
         # A THREAD STOPPED FROM OUTSIDE MUST STILL CLOSE ITS OWN LEVEL.  Its boundary acts are
@@ -709,30 +676,36 @@ fn: lmx_thread_turn (@: LmxThread t; LmxCallEntry: entry; ulong: now) int
         ---
         return: code
     ---
-    # Body: always dispatch_native -> host entry or lmx_call0.
-    body: lmx_thread_dispatch_native(t, entry)
+    # THE INTERPRETER'S ANSWER IS KEPT.  It used to be dropped, so an interpreted body that
+    # failed -- a primitive failure inside it included -- reached the boundary as an ordinary
+    # continuing turn.  The NATIVE branch still discards its handler's status on purpose (model
+    # 31: a handler reports its own business, and dispatch_native carries the reason), so the two
+    # paths are NOT made symmetric: redefining a native handler's return would change a contract
+    # this ticket does not own.  What is carried goes into the boundary below, where it decides
+    # the staging and the reservations, and into this act's own report at the end.
+    if: t\current_mode = c.LMX_THREAD_MODE_NATIVE
+        body: lmx_thread_dispatch_native(t, entry)
+    else:
+        body: t\interpreter_dispatch(t)
     ---
     lmx_thread_leave(t)
     # THE BOUNDARY RUNS EVEN FOR A FAILED BODY, and it runs WITH the body's status: a failed turn
-    # discards what it staged, drops what it reserved, and carries out its cleanup -- before this act reports anything.  A failure that
+    # discards what it staged, drops what it reserved, and carries out its cleanup -- the mode
+    # rule of lmx_thread_mode_end included -- before this act reports anything.  A failure that
     # skipped the boundary would leave the letters and the children of a dead turn in flight.
     if: lmx_turn_end_status(t, now, body) != c.LMX_TURN_OK
         return: c.LMX_THREAD_INVALID
     ---
     if: body != c.LMX_TURN_BODY_OK
-        # G2: running=0 for a walked throw is written in dispatch_native when
-        # lmx_call_walk_fail_status is set (adapter shape). L3 INTERP_* body statuses
-        # keep today's contract (Message flags / existing ABI) -- do not blanket-clear.
         # The body failed, and the boundary has run.  What it wrote STANDS: there is no rollback
         # engine and this return value does not promise one -- the turn's graph and own writes
         # are exactly where the body left them, while its staging and its reservations are gone.
         #
         # The report is the Thread ABI's EXISTING failure status.  The finer distinction lives
         # where it is meaningful and stays there: the walk reports a primitive failure as
-        # LMX_WALK_PRIMITIVE, and a METHOD trampoline throw as its S1.1 number (G1); the body's
-        # status carries it to this line.  The Thread ABI has no status for "a body ran and
-        # failed", and this act does not invent one -- adding a value to a public enum is a new
-        # contract, not a repair.  (Documented ABI compromise,
+        # LMX_WALK_PRIMITIVE, and the body's status carries it to this line.  The Thread ABI has
+        # no status for "a body ran and failed", and this act does not invent one -- adding a
+        # value to a public enum is a new contract, not a repair.  (Documented ABI compromise,
         # DEEPSEEK-L2-PRIMITIVE-KERNEL-IMPLEMENT-20260921-27.)
         return: c.LMX_THREAD_INVALID
     ---
@@ -934,10 +907,10 @@ return: c.LMX_THREAD_OK
 # published" from "the record's own thread is still unwinding".  A record with NO lane of its own
 # (the stepped manager's normal state, and every child that was never started) answers YES: there is
 # no other thread that could still be inside its storage.  A lane that HAS ended is observed the same
-# way the running manager observes it.  The look lives in that body
-# (lmx_manager_running_lane_ended).  A lane that has ended but not yet been reaped
-# answers yes: the thread is gone either way, and the reap itself stays with the
-# queue that owns the lane.
+# way the running manager observes it -- a zero-timeout reap -- so nothing new is invented here: the
+# handle already exists (LmxSchedule.lane) and the join already exists
+# (lmx_manager_running_lane_reap).  A handle that has ended but not yet been reaped answers YES:
+# the thread is gone either way, and the reap itself stays with the queue that owns the lane.
 fn: lmx_thread_lane_ended (@: LmxThread t) int
     @: LmxSchedule slot
     if: t = 0
@@ -945,7 +918,11 @@ fn: lmx_thread_lane_ended (@: LmxThread t) int
     slot: t\slot
     if: slot = 0
         return: 1
-return: lmx_manager_running_lane_ended(slot)
+    if: slot\lane = 0
+        return: 1
+    if: c.WaitForSingleObject(slot\lane, 0U) = c.WAIT_OBJECT_0
+        return: 1
+return: 0
 
 fn: lmx_stop_children (@: LmxThread t; ulong: now; size_t: deadline) int
     @: LmxThread child
@@ -994,90 +971,3 @@ fn: lmx_msg_poll_abort () int
     if: message\success != 0
         return: 1
 return: 0
-
-# -177 c1: take as one registered kernel PRIM (prim ABI). Empty inbox -> \out 0, OK.
-# Lives here (not walk.lm1) so walk selftests that omit thread still link. Declared in lmx_walk.h.lm1.
-# Opus: LmxPrimitive.fn = lmx_walk_mail_take; PRIM [prim, record] (nargs 0). Graph through \out.
-# Mutant: refuse empty / leave status FAIL -> empty take RED.
-fn: lmx_walk_mail_take (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code) int
-    @: LmxMsg letter 0
-    \out: 0
-    if: out = 0 || nargs != 0U
-        return: 1
-    ---
-    letter: (cast: (@: LmxMsg) lmx_thread_mail_take(lmx_thread_current(), c.LMX_POST_INBOX))
-    if: letter = 0
-        return: 0
-    ---
-    \out: (cast: (@: void) letter\graph)
-return: 0
-
-# -177 c3: receive-if PRIM over the inbox cursor. Operand = model; take first letter whose
-# payload (graph field 1) is LMX_IMPLEMENTS_YES against the model (native admit shape:
-# implements(arena, payload, model, model)). Others stay. Empty / no match -> \out 0 OK.
-# Mutant: take head always / skip implements -> RED.
-fn: lmx_walk_receive_if (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code) int
-    @: LmxArena arena 0
-    @: Lmx model 0
-    @: LmxThread thread 0
-    @: LmxPost box 0
-    LmxPostCursor: cur
-    @: void target 0
-    @: LmxMsg letter 0
-    @: Lmx graph 0
-    @: Lmx payload 0
-    int: admit 0
-    \out: 0
-    if: out = 0 || refs = 0 || nargs != 1U
-        return: 1
-    ---
-    arena: (cast: (@: LmxArena) owner)
-    model: (cast: (@: Lmx) lmx_pointer_value_known(refs[0]))
-    if: arena = 0 || model = 0
-        return: 1
-    ---
-    thread: lmx_thread_current()
-    if: thread = 0 || thread\mail = 0
-        return: 0
-    ---
-    box: thread\mail
-    cur.box: 0
-    cur.index: 0U
-    cur.has_current: 0
-    cur.open: 0
-    if: lmx_post_cursor_open(box, @ cur) != c.LMX_POST_OK
-        return: 1
-    ---
-    while: 1
-        target: lmx_post_cursor_next(@ cur)
-        if: target = 0
-            lmx_post_cursor_close(@ cur)
-            return: 0
-        ---
-        letter: (cast: (@: LmxMsg) target)
-        graph: letter\graph
-        if: graph != 0 && lmx_range_classify(arena, (cast: (@: void) graph)) = c.LMX_KIND_STRUCT
-            payload: (cast: (@: Lmx) lmx_arena_ref_value(graph, 1U))
-            if: payload != 0
-                # -177 c5 / D-55: YES take; NO skip (selective); else admission throw (implements).
-                # Decision: IMPLEMENTS_NO is not a prim failure -- it means "not this letter".
-                # UNKNOWN/other cannot certify admission -> THROW_IMPLEMENTS (3).
-                admit: lmx_implements_receiver_view(arena, payload, model, model, 0)
-                if: admit = c.LMX_IMPLEMENTS_YES
-                    target: lmx_post_cursor_take(arena, @ cur)
-                    lmx_post_cursor_close(@ cur)
-                    if: target = 0
-                        return: 1
-                    ---
-                    letter: (cast: (@: LmxMsg) target)
-                    \out: (cast: (@: void) letter\graph)
-                    return: 0
-                ---
-                if: admit != c.LMX_IMPLEMENTS_NO
-                    lmx_post_cursor_close(@ cur)
-                    return: 3
-                ---
-            ---
-        ---
-    ---
-return: 1

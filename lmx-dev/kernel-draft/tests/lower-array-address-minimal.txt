@@ -1,0 +1,17 @@
+# Lowering-only forms for the common Array receiver; A and B remain distinct
+# source Structures. A full run additionally needs the Array runtime.
+A:
+    int: mark 1
+B:
+    int: mark 2
+Target:
+    []@: values
+    return: int
+    run:
+        return: 0
+AddressInputs:
+    return: int
+    grouped:
+        return: Target\run(@(@A, @B))
+    square:
+        return: Target\run([@A, @B])

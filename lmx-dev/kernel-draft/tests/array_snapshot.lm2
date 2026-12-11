@@ -1,0 +1,228 @@
+include: "<stddef.h>"
+
+ArraySnapshotCheck:
+    return: int
+    run:
+        @KernelArena: arena Message\chunk_size\open(4096U)
+        if: arena = 0
+            return: 1
+        @lmx: token 0
+        int: result ArraySnapshotCheck\arena_token_to_int\check(arena @token)
+        if: token != 0 && ArraySnapshot\arena_token_to_int\release(arena token) != 0
+            return: 2
+        if: Ownership\arena\release(arena) != 0
+            return: 3
+        if: result = 0
+            result := ArraySnapshotCheck\failure_to_int\check()
+        return: result
+    ---
+    failure_to_int:
+        return: int
+        check:
+            @KernelArena: limited Message\chunk_size\open(32768U)
+            if: limited = 0
+                return: 40
+            int: result ArraySnapshotCheck\arena_to_int\allocation(limited)
+            if: Ownership\arena\release(limited) != 0
+                return: 41
+            return: result
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        allocation:
+            @lmx: source RuntimeRecords\arena_parent_count\create_array(arena 0 8192U)
+            if: source = 0 || length(source) * sizeof(@) <= 4096U
+                return: 42
+            @lmx: baseline_snapshot 0
+            @lmx: baseline_token 0
+            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @baseline_snapshot @baseline_token) != 0 || baseline_snapshot = 0 || baseline_token = 0
+                return: 52
+            int: baseline_result 0
+            if: baseline_snapshot = source || baseline_snapshot\storage = source\storage || length(baseline_snapshot) != length(source) || Records\value\type_of((cast: (@byte) baseline_snapshot)) != Records\value\type_of((cast: (@byte) source))
+                baseline_result := 53
+            if: ArraySnapshot\arena_token_to_int\release(arena baseline_token) != 0
+                return: 54
+            if: baseline_result != 0
+                return: baseline_result
+            @byte: space Arena\arena_count_alignment\allocate(arena 16384U sys\alignof(@))
+            if: space = 0
+                return: 43
+            @KernelChunk: tail arena\last
+            size_t: top tail\capacity - tail\capacity % sizeof(@) - tail\owned * sizeof(KernelOwned)
+            if: top <= tail\used || top - tail\used < 12288U
+                space := Arena\arena_count_alignment\allocate(arena 16384U sys\alignof(@))
+                if: space = 0
+                    return: 44
+                tail := arena\last,
+                top := tail\capacity - tail\capacity % sizeof(@) - tail\owned * sizeof(KernelOwned)
+            if: top <= tail\used || top - tail\used < 12288U
+                return: 45
+            size_t: original_size OwnershipCheck\arena_room_to_size_t\squeeze(arena 8192U)
+            size_t: before_trial tail\used
+            @lmx: trial ExecutionRoots\arena_value\retain(arena (cast: (@byte) source))
+            if: trial = 0 || arena\last != tail
+                if: trial != 0
+                    ExecutionRoots\arena_token\release(arena trial)
+                arena\chunk_size := original_size
+                return: 46
+            size_t: token_bytes tail\used - before_trial
+            int: released ExecutionRoots\arena_token\release(arena trial)
+            if: token_bytes = 0U || token_bytes >= 2048U || released != 0
+                arena\chunk_size := original_size
+                return: 47
+            top := tail\capacity - tail\capacity % sizeof(@) - tail\owned * sizeof(KernelOwned)
+            if: top <= tail\used || top - tail\used < 4096U
+                arena\chunk_size := original_size
+                return: 48
+            size_t: ignored OwnershipCheck\arena_room_to_size_t\squeeze(arena 4096U)
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            @: before_roots \roots\execution_roots
+            size_t: before_capture tail\used
+            @lmx: snapshot source
+            @lmx: token source
+            int: outcome ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @snapshot @token)
+            arena\chunk_size := original_size
+            if: outcome = 0 || snapshot != 0 || token != 0 || arena\last != tail || \roots\execution_roots != before_roots
+                return: 49
+            if: tail\used - before_capture < token_bytes
+                return: 50
+            if: length(source) != 8192U || Ownership\arena\releasable(arena) != 0
+                return: 51
+            return: 0
+    ---
+    arena_token_to_int:
+        @KernelArena: arena
+        @@lmx: held
+        return: int
+        check:
+            @lmx: parent Graph\arena_parent_count\create(arena 0 0U)
+            @lmx: first Graph\arena_parent_count\create(arena parent 0U)
+            @lmx: second Graph\arena_parent_count\create(arena parent 0U)
+            @lmx: source RuntimeRecords\arena_parent_count\create_array(arena 0 2U)
+            if: parent = 0 || first = 0 || second = 0 || source = 0
+                return: 10
+            @@: slots (cast: (@@) source\storage)
+            slots[0] := first,
+            slots[1] := second
+            @lmx: array_type Types\arena_to_ref_lmx\pointer_array(arena)
+            if: array_type = 0 || Records\value\type_of((cast: (@byte) source)) != array_type || first\parent != parent || second\parent != parent
+                return: 11
+            @lmx: snapshot source
+            @lmx: token source
+            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena 0 @snapshot @token) = 0 || snapshot != 0 || token != 0
+                return: 12
+            snapshot := source,
+            token := source
+            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena parent @snapshot @token) = 0 || snapshot != 0 || token != 0
+                return: 13
+            snapshot := source,
+            token := source
+            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(0 source @snapshot @token) = 0 || snapshot != 0 || token != 0
+                return: 14
+            snapshot := source
+            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @snapshot @snapshot) = 0 || snapshot != 0
+                return: 15
+            token := source
+            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source 0 @token) = 0 || token != 0
+                return: 16
+            snapshot := source
+            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @snapshot 0) = 0 || snapshot != 0
+                return: 17
+            @: backing source\storage
+            source\storage := (cast: (@) @token)
+            snapshot := source,
+            token := source
+            int: invalid_storage ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @snapshot @token)
+            source\storage := backing
+            if: invalid_storage = 0 || snapshot != 0 || token != 0
+                return: 32
+            # A valid chunk is not enough when the claimed Array extent runs
+            # beyond the specific owned storage region inside that chunk.
+            source\length := 3U
+            snapshot := source,
+            token := source
+            int: short_storage ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @snapshot @token)
+            source\length := 2U
+            if: short_storage = 0 || snapshot != 0 || token != 0
+                return: 34
+            source\length := (cast: (size_t) -1)
+            snapshot := source,
+            token := source
+            int: invalid_length ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @snapshot @token)
+            source\length := 2U
+            if: invalid_length = 0 || snapshot != 0 || token != 0
+                return: 33
+            []int: fixed_values [1 2 3 4 5 6]
+            @lmx: fixed_shape ArrayCheck\arena_first_known_first_second_known_second\pair(arena 1 2U 1 3U)
+            @lmx: fixed_type Types\arena_element_axes\intern(arena Types\arena_to_ref_lmx\integer(arena) fixed_shape)
+            @lmx: fixed_array Arrays\arena_description_parent_count_source\create(arena fixed_type parent 6U @fixed_values[0])
+            if: fixed_shape = 0 || fixed_type = 0 || fixed_array = 0
+                return: 55
+            @: fixed_backing fixed_array\storage
+            @lmx: fixed_snapshot 0
+            @lmx: fixed_token 0
+            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena fixed_array @fixed_snapshot @fixed_token) != 0 || fixed_snapshot = 0 || fixed_token = 0
+                return: 56
+            int: fixed_control 0
+            if: length(fixed_snapshot) != 6U || Records\value\type_of((cast: (@byte) fixed_snapshot)) != fixed_type
+                fixed_control := 57
+            if: ArraySnapshot\arena_token_to_int\release(arena fixed_token) != 0
+                return: 58
+            if: fixed_control != 0
+                return: fixed_control
+            fixed_array\length := 5U,
+            fixed_snapshot := fixed_array,
+            fixed_token := fixed_array
+            int: shape_refusal ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena fixed_array @fixed_snapshot @fixed_token)
+            fixed_array\length := 6U
+            if: shape_refusal = 0 && fixed_token != 0
+                ArraySnapshot\arena_token_to_int\release(arena fixed_token)
+            if: shape_refusal = 0 || fixed_snapshot != 0 || fixed_token != 0
+                return: 59
+            @int: fixed_after (cast: (@int) fixed_array\storage)
+            if: length(fixed_array) != 6U || fixed_array\storage != fixed_backing || fixed_array\parent != parent || Records\value\type_of((cast: (@byte) fixed_array)) != fixed_type || fixed_after[0] != 1 || fixed_after[5] != 6
+                return: 60
+            if: length(source) != 2U || source\storage != (cast: (@) slots) || slots[0] != first || slots[1] != second || Ownership\arena\releasable(arena) != 0
+                return: 18
+            @lmx: empty RuntimeRecords\arena_parent_count\create_array(arena 0 0U)
+            if: empty = 0
+                return: 19
+            @lmx: empty_snapshot 0
+            @lmx: empty_token 0
+            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena empty @empty_snapshot @empty_token) != 0 || empty_snapshot = 0 || empty_token = 0
+                return: 20
+            int: empty_result 0
+            if: empty_snapshot = empty || length(empty_snapshot) != 0U || empty_snapshot\storage != 0 || Records\value\type_of((cast: (@byte) empty_snapshot)) != array_type
+                empty_result := 21
+            if: ArraySnapshot\arena_token_to_int\release(arena empty_token) != 0
+                return: 22
+            if: empty_result != 0
+                return: empty_result
+            snapshot := 0,
+            token := 0
+            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @snapshot @token) != 0 || snapshot = 0 || token = 0
+                return: 23
+            \held := token
+            if: snapshot = source || snapshot\storage = source\storage || length(snapshot) != 2U || Records\value\type_of((cast: (@byte) snapshot)) != array_type
+                return: 24
+            @@: captured (cast: (@@) snapshot\storage)
+            if: captured[0] != first || captured[1] != second || first\parent != parent || second\parent != parent
+                return: 25
+            slots[0] := second
+            if: slots[0] != second || captured[0] != first || captured[1] != second
+                return: 26
+            if: Collection\arena_thread\collect(arena 0) != 0
+                return: 27
+            if: Arena\arena_address\held_value(arena, (cast: (@byte) snapshot)) = 0
+                return: 28
+            captured := (cast: (@@) snapshot\storage)
+            if: captured[0] != first || captured[1] != second
+                return: 29
+            @lmx: kept_first (cast: (@lmx) captured[0])
+            @lmx: kept_second (cast: (@lmx) captured[1])
+            if: Arena\arena_address\held_value(arena, (cast: (@byte) kept_first)) = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) kept_second)) = 0
+                return: 30
+            if: kept_first\parent != parent || kept_second\parent != parent
+                return: 31
+            return: 0

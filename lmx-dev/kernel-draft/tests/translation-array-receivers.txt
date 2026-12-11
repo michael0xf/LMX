@@ -1,0 +1,66 @@
+# P6: three Array receiving places each hold the original A and B, in order,
+# with separate element storage. The first two actuals are written Structures.
+P6ArrayReceiver:
+    A:
+        int: identity 11
+    B:
+        int: identity 22
+    Source:
+        []@: myArray [@A, @B]
+    Literal:
+        []@: first
+        []@: second
+        []@: third
+        return: int
+        method:
+            if: length(first) != 2U || length(second) != 2U || length(third) != 2U
+                return: 11
+            if: first[0] != @A || first[1] != @B
+                return: 12
+            if: second[0] != @A || second[1] != @B
+                return: 13
+            if: third[0] != @A || third[1] != @B
+                return: 14
+            if: @first[0] = @second[0] || @first[0] = @third[0] || @second[0] = @third[0]
+                return: 15
+            if: @first[1] = @second[1] || @first[1] = @third[1] || @second[1] = @third[1]
+                return: 16
+            return: 0
+    Matrix:
+        lmx: linked
+        []@: copied
+        return: int
+        check:
+            if: length(linked) != 2U || length(copied) != 2U
+                return: 21
+            if: linked[0] != @A || copied[0] != @A || linked[1] != @B || copied[1] != @B
+                return: 22
+            if: @linked[0] = @copied[0]
+                return: 23
+            Source\myArray[0] := @B
+            if: linked[0] != @B
+                return: 24
+            if: copied[0] != @A || linked[1] != @B || copied[1] != @B
+                return: 25
+            return: 0
+    return: int
+    run:
+        @lmx: originalA @A
+        @lmx: originalB @B
+        @lmx: parentA originalA\parent
+        @lmx: parentB originalB\parent
+        if: originalA = originalB || parentA != @P6ArrayReceiver || parentB != @P6ArrayReceiver
+            return: 30
+        int: literal_result Literal\method(@(@A, @B) @(@A, @B) [@A, @B])
+        if: literal_result != 0
+            return: literal_result
+        int: matrix_result Matrix\check(Source\myArray Source\myArray)
+        if: matrix_result != 0
+            return: matrix_result
+        if: originalA != @A || originalB != @B || originalA\parent != parentA || originalB\parent != parentB
+            return: 31
+        if: Source\myArray[0] != @B || Source\myArray[1] != @B
+            return: 32
+        if: A\identity != 11 || B\identity != 22
+            return: 33
+        return: 0

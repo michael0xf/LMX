@@ -1548,6 +1548,50 @@ probe:
         lm_d1[0] := 3,
         lm_d1[1] := 4,
         return: \((cast: (@int) values\storage) + (1))
+== array_pointer_index 100 86 262
+probe:
+    @[]int: values
+    return: int
+    run:
+        values[0] := 7
+        return: values[0]
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @@lmx: values 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        \((cast: (@int) (\ (f\values))\storage) + (0)) := 7,
+        return: \((cast: (@int) (\ (f\values))\storage) + (0))
+== scalar_pointer_index 75 85 166
+probe:
+    @int: values
+    return: int
+    run:
+        return: values[0]
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @int: values 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: f\values[0]
 == refuse_array_library 79 13 0
 probe:
     return: int

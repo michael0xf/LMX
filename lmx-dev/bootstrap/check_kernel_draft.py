@@ -70,6 +70,8 @@ CASES = {
     "static": "StaticCheck\\run",
     "graph_tables": "GraphTablesCheck\\run",
     "arrays": "ArrayCheck\\run",
+    "array_snapshot": "ArraySnapshotCheck\\run",
+    "array_snapshot_oom": "ArraySnapshotOOMCheck\\run",
     "places": "PlacesCheck\\run",
     "mail": "MailCheck\\run",
     "memory": "MemoryCheck\\run",
@@ -115,7 +117,7 @@ LEAK_CHECKED = ("thread",)
 # Cases that ask the host allocator for a size it cannot give and test that the kernel refuses. The contract of the kernel is
 # C's: a host allocator may return NULL, and the kernel refuses. ASAN by default (allocator_may_return_null=0) aborts on such
 # a size instead of returning NULL, which ends the case before the refusal is seen; here it returns NULL, as malloc does.
-REFUSED_ALLOCATION = ("ownership",)
+REFUSED_ALLOCATION = ("ownership", "array_snapshot", "array_snapshot_oom")
 
 # The acceptance source file. It is a source of every case closure, no longer one translated program: the earlier
 # dispatcher DraftAcceptance\run that reached all cases at once is not translated any more.

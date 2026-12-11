@@ -1,0 +1,158 @@
+include: "<stddef.h>"
+
+# Standalone process entry: its OS thread has fresh zero-initialized Counts TLS.
+# Do not invoke this check from an existing Thread or an arbitrary caller.
+ArraySnapshotOOMCheck:
+    return: int
+    run:
+        if: Thread\ref_lmx\current() != 0
+            return: 1
+        @KernelArena: canonical Message\chunk_size\open(32768U)
+        if: canonical = 0
+            return: 2
+        @KernelArena: owner Message\canonical_chunk_size\open(canonical 32768U)
+        @KernelArena: scratch Message\canonical_chunk_size\open(canonical 32768U)
+        @KernelArena: counters Message\canonical_chunk_size\open(canonical 32768U)
+        if: owner = 0 || scratch = 0 || counters = 0
+            Ownership\arena\release(counters)
+            Ownership\arena\release(scratch)
+            Ownership\arena\release(owner)
+            Ownership\arena\release(canonical)
+            return: 3
+        int: result ArraySnapshotOOMCheck\owner_scratch_counters_to_int\check(owner scratch counters)
+        Counts\set\run(0)
+        int: cleanup Ownership\arena\release(counters)
+        cleanup := cleanup + Ownership\arena\release(scratch)
+        cleanup := cleanup + Ownership\arena\release(owner)
+        cleanup := cleanup + Ownership\arena\release(canonical)
+        if: cleanup != 0
+            return: 4
+        return: result
+    ---
+    owner_scratch_counters_to_int:
+        @KernelArena: owner
+        @KernelArena: scratch
+        @KernelArena: counters
+        return: int
+        check:
+            @lmx: shape ArrayCheck\arena_first_known_first_second_known_second\pair(counters 1 5U 1 1U)
+            @lmx: counter_type Types\arena_element_axes\intern(counters Types\arena_to_ref_lmx\size(counters) shape)
+            @lmx: record Arrays\arena_description_parent_count_source\create(counters counter_type 0 5U 0)
+            if: shape = 0 || counter_type = 0 || record = 0 || length(record) != 5U || record\storage = 0 || Records\value\type_of((cast: (@byte) record)) != counter_type
+                return: 10
+            Memory\destination_value_count\fill(record\storage 0 5U * sizeof(size_t))
+            @lmx: counter_root ExecutionRoots\arena_value\retain(counters (cast: (@byte) record))
+            if: counter_root = 0
+                return: 11
+            int: result ArraySnapshotOOMCheck\owner_scratch_record_to_int\check(owner scratch record)
+            Counts\set\run(0)
+            if: ExecutionRoots\arena_token\release(counters counter_root) != 0
+                return: 12
+            return: result
+    ---
+    owner_scratch_record_to_int:
+        @KernelArena: owner
+        @KernelArena: scratch
+        @lmx: record
+        return: int
+        check:
+            @lmx: source RuntimeRecords\arena_parent_count\create_array(owner 0 8192U)
+            if: source = 0 || source\storage = 0 || length(source) * sizeof(@) <= 4096U
+                return: 20
+            @@: original_slots (cast: (@@) source\storage)
+            original_slots[0] := source,
+            original_slots[8191] := source
+            @lmx: description Records\value\type_of((cast: (@byte) source))
+            @lmx: control 0
+            @lmx: control_token 0
+            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(owner source @control @control_token) != 0 || control = 0 || control_token = 0
+                return: 21
+            int: control_result 0
+            if: control = source || control\storage = source\storage || length(control) != length(source) || Records\value\type_of((cast: (@byte) control)) != description
+                control_result := 22
+            if: ArraySnapshot\arena_token_to_int\release(owner control_token) != 0
+                return: 23
+            if: control_result != 0
+                return: control_result
+            @byte: space Arena\arena_count_alignment\allocate(owner 16384U sys\alignof(@))
+            if: space = 0
+                return: 24
+            @KernelChunk: tail owner\last
+            size_t: top tail\capacity - tail\capacity % sizeof(@) - tail\owned * sizeof(KernelOwned)
+            if: top <= tail\used || top - tail\used < 8192U
+                space := Arena\arena_count_alignment\allocate(owner 16384U sys\alignof(@))
+                if: space = 0
+                    return: 25
+                tail := owner\last,
+                top := tail\capacity - tail\capacity % sizeof(@) - tail\owned * sizeof(KernelOwned)
+            if: top <= tail\used || top - tail\used < 8192U || tail\next != 0
+                return: 26
+            size_t: original_size OwnershipCheck\arena_room_to_size_t\squeeze(owner 4096U)
+            int: result ArraySnapshotOOMCheck\owner_scratch_record_source_tail_to_int\measure(owner scratch record source tail)
+            owner\chunk_size := original_size
+            return: result
+    ---
+    owner_scratch_record_source_tail_to_int:
+        @KernelArena: owner
+        @KernelArena: scratch
+        @lmx: record
+        @lmx: source
+        @KernelChunk: tail
+        return: int
+        measure:
+            size_t: top tail\capacity - tail\capacity % sizeof(@) - tail\owned * sizeof(KernelOwned)
+            if: top <= tail\used || top - tail\used != 4096U || tail\next != 0
+                return: 30
+            size_t: used tail\used
+            size_t: owned tail\owned
+            size_t: chunk_size owner\chunk_size
+            @KernelChunk: first owner\first
+            @byte: chunk_bytes tail\bytes
+            size_t: capacity tail\capacity
+            @: backing source\storage
+            @KernelRootFields: roots (cast: (@KernelRootFields) owner\root\storage)
+            @: prior \roots\execution_roots
+            @lmx: point Checkpoint\scratch_arena\mark(scratch owner)
+            if: point = 0
+                return: 31
+            @lmx: trial ExecutionRoots\arena_value\retain(owner (cast: (@byte) source))
+            if: trial = 0
+                return: 32
+            @lmx: description Records\value\type_of((cast: (@byte) source))
+            @byte: header Records\arena_description_source\write(owner description 0)
+            int: calibrated 0
+            if: header = 0 || owner\last != tail || tail\next != 0
+                calibrated := 33
+            top := tail\capacity - tail\capacity % sizeof(@) - tail\owned * sizeof(KernelOwned)
+            if: top <= tail\used || top - tail\used >= length(source) * sizeof(@)
+                calibrated := 34
+            if: ExecutionRoots\arena_token\release(owner trial) != 0
+                return: 35
+            if: Checkpoint\arena_point\revert(owner point) != 0
+                return: 36
+            if: calibrated != 0
+                return: calibrated
+            if: owner\first != first || owner\last != tail || tail\next != 0 || tail\bytes != chunk_bytes || tail\capacity != capacity || tail\used != used || tail\owned != owned || owner\chunk_size != chunk_size || \roots\execution_roots != prior || owner\pages = 0 || source\storage != backing
+                return: 37
+            @lmx: snapshot source
+            @lmx: token source
+            Counts\set\run(record)
+            size_t: before Memory\statistics\allocations()
+            int: outcome ArraySnapshot\arena_source_snapshot_token_to_int\capture(owner source @snapshot @token)
+            size_t: after Memory\statistics\allocations()
+            Counts\set\run(0)
+            if: outcome = 0 || snapshot != 0 || token != 0 || after - before != 2U
+                return: 38
+            if: owner\last != tail || tail\next != 0 || \roots\execution_roots != prior || source\storage != backing || length(source) != 8192U || Records\value\type_of((cast: (@byte) source)) != description
+                return: 39
+            @@: slots (cast: (@@) source\storage)
+            size_t: index 0U
+            while: index < 8192U
+                if: index = 0U || index = 8191U
+                    if: slots[index] != source
+                        return: 40
+                else:
+                    if: slots[index] != 0
+                        return: 40
+                index += 1U
+            return: 0

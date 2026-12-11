@@ -30,6 +30,10 @@ ActualAttemptCheck:
                 return: 6
             if: ActualAttemptCheck\arena_to_int\body(arena) != 0
                 return: 7
+            if: ActualAttemptCheck\arena_to_int\place_refused(arena) != 0
+                return: 8
+            if: ActualAttemptCheck\arena_to_int\read_refused(arena) != 0
+                return: 9
             return: 0
         computed:
             @lmx: retained Graph\arena_parent_count\create(arena, 0, 0U)
@@ -75,6 +79,60 @@ ActualAttemptCheck:
             int: two ActualAttempt\attempt_output\value(attempt, @second)
             int: closed ActualAttempt\attempt\close(attempt)
             return: (cast: (int) (one != 17 || two != 17 || first != 0 || second != 0 || calls != 1 || closed != 0))
+        place_refused:
+            @lmx: retained Graph\arena_parent_count\create(arena, 0, 0U)
+            if: retained = 0
+                return: 1
+            []int: cells [3]
+            int: calls 0
+            int: refusal 17
+            int: resolves 0
+            int: reads 0
+            int: guard 0
+            int: reentries 0
+            []@: context [arena @calls @refusal @cells[0] @resolves @reads 0 @guard @reentries]
+            @ActualAttemptState: attempt ActualAttemptCheck\arena_retained_context_place_body\open(arena, retained, (cast: (@) @context[0]), 1, 0)
+            if: attempt = 0
+                return: 1
+            @: first 0
+            @: second 0
+            @: value 0
+            int: one ActualAttempt\attempt_output\place(attempt, @first)
+            int: two ActualAttempt\attempt_output\place(attempt, @second)
+            int: three ActualAttempt\attempt_output\value(attempt, @value)
+            int: closed ActualAttempt\attempt\close(attempt)
+            return: (cast: (int) (one != 17 || two != 17 || three != 17 || first != 0 || second != 0 || value != 0 || resolves != 1 || reads != 0 || closed != 0))
+        read_refused:
+            @lmx: retained Graph\arena_parent_count\create(arena, 0, 0U)
+            if: retained = 0
+                return: 1
+            []int: cells [3]
+            int: calls 0
+            int: refusal 0
+            int: resolves 0
+            int: reads 0
+            int: guard 0
+            int: reentries 0
+            []@: context [arena @calls @refusal @cells[0] @resolves @reads 0 @guard @reentries]
+            @ActualAttemptState: attempt ActualAttemptCheck\arena_retained_context_place_body\open(arena, retained, (cast: (@) @context[0]), 1, 0)
+            if: attempt = 0
+                return: 1
+            @: place 0
+            int: selected ActualAttempt\attempt_output\place(attempt, @place)
+            refusal := 23
+            @: first 0
+            @: second 0
+            int: one ActualAttempt\attempt_output\value(attempt, @first)
+            int: two ActualAttempt\attempt_output\value(attempt, @second)
+            refusal := 0
+            @: later 0
+            int: read ActualAttempt\attempt_output_to_int\read(attempt, @later)
+            int: result (cast: (int) (selected != 0 || one != 23 || two != 23 || first != 0 || second != 0 || read != 0 || later = 0 || resolves != 1 || reads != 2))
+            if: later != 0 && \(cast: (@int) later) != 3
+                result := 1
+            if: ActualAttempt\attempt\close(attempt) != 0
+                return: 1
+            return: result
         body:
             @lmx: parent Graph\arena_parent_count\create(arena, 0, 1U)
             @lmx: recipe Graph\arena_parent_count\create(arena, parent, 0U)
@@ -135,19 +193,23 @@ ActualAttemptCheck:
             if: first != 0
                 if: ActualAttempt\attempt_output\place(attempt, @place) != 0 || place != (cast: (@) @cells[0]) || resolves != 1
                     result := 1
-            if: ActualAttempt\attempt_output\value(attempt, @before) != 0 || before = 0 || resolves != 1 || reads != 1
+            int: before_status ActualAttempt\attempt_output\value(attempt, @before)
+            if: before_status != 0 || before = 0 || resolves != 1 || reads != 1
                 result := 1
-            if: ActualAttempt\attempt_output\place(attempt, @place) != 0 || place != (cast: (@) @cells[0]) || resolves != 1
+            int: place_status ActualAttempt\attempt_output\place(attempt, @place)
+            if: place_status != 0 || place != (cast: (@) @cells[0]) || resolves != 1
                 result := 1
             cells[0] := 9
             @: after 0
-            if: ActualAttempt\attempt_output_to_int\read(attempt, @after) != 0 || after = 0 || resolves != 1 || reads != 2
+            int: after_status ActualAttempt\attempt_output_to_int\read(attempt, @after)
+            if: after_status != 0 || after = 0 || resolves != 1 || reads != 2
                 result := 1
             if: before != 0 && after != 0
                 if: Retention\owner_value\read(arena, (cast: (@byte) before)) != Types\arena_to_ref_lmx\integer(arena) || Retention\owner_value\read(arena, (cast: (@byte) after)) != Types\arena_to_ref_lmx\integer(arena) || \(cast: (@int) before) != 3 || \(cast: (@int) after) != 9
                     result := 1
             @: repeated 0
-            if: ActualAttempt\attempt_output\value(attempt, @repeated) != 0 || repeated != before || reads != 2 || reentries != 2
+            int: repeated_status ActualAttempt\attempt_output\value(attempt, @repeated)
+            if: repeated_status != 0 || repeated != before || reads != 2 || reentries != 2
                 result := 1
             if: ActualAttempt\attempt\close(attempt) != 0
                 return: 1
@@ -196,6 +258,9 @@ ActualAttemptCheck:
             @int: resolves (cast: (@int) fields[4])
             @int: cells (cast: (@int) fields[3])
             size_t: index ActualAttemptCheck\counter_to_size_t\nextIndex(resolves)
+            @int: refusal (cast: (@int) fields[2])
+            if: \refusal != 0
+                return: \refusal
             \output := cells + index
             return: 0
         ---
@@ -215,9 +280,12 @@ ActualAttemptCheck:
             @@: fields (cast: (@@) context)
             @KernelArena: arena (cast: (@KernelArena) fields[0])
             @int: reads (cast: (@int) fields[5])
+            @int: refusal (cast: (@int) fields[2])
             @int: guard (cast: (@int) fields[7])
             @int: reentries (cast: (@int) fields[8])
             \reads += 1
+            if: \refusal != 0
+                return: \refusal
             if: \guard != 0
                 @ActualAttemptState: attempt (cast: (@ActualAttemptState) fields[6])
                 @: nested 0

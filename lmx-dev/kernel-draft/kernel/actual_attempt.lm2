@@ -89,77 +89,82 @@ ActualAttempt:
         return: int
         # A computed result (a typed snapshot record) or its refusal belongs to this attempt only.
         value:
-            if: attempt = 0 || output = 0 || ActualAttempt\arena_to_int\owner(attempt\owner) = 0
+            # A nested method of this DATA may receive other actuals; keep this call's inputs in its own activation.
+            @ActualAttemptState: current attempt
+            @@: destination output
+            if: current = 0 || destination = 0 || ActualAttempt\arena_to_int\owner(current\owner) = 0
                 return: status\invalid
-            \output := 0
-            if: attempt\value_state = state\busy || attempt\place_state = state\busy || attempt\read_active != 0
+            \destination := 0
+            if: current\value_state = state\busy || current\place_state = state\busy || current\read_active != 0
                 return: status\reentrant
-            if: attempt\value_state = state\ready
-                \output := attempt\value
+            if: current\value_state = state\ready
+                \destination := current\value
                 return: status\ok
-            if: attempt\value_state = state\refused
-                return: attempt\value_status
-            attempt\value_state := state\busy
+            if: current\value_state = state\refused
+                return: current\value_status
+            current\value_state := state\busy
             @: made 0
             int: answer 0
-            if: attempt\place_expression != 0
+            if: current\place_expression != 0
                 @: resolved 0
-                answer := ActualAttempt\attempt_output\place(attempt, @resolved)
+                answer := ActualAttempt\attempt_output\place(current, @resolved)
                 if: answer = 0
-                    @ReadPlace: reader (cast: (@ReadPlace) attempt\reader)
+                    @ReadPlace: reader (cast: (@ReadPlace) current\reader)
                     if: reader = 0
                         answer := status\invalid
                     else:
-                        attempt\read_active := 1
-                        answer := reader(attempt\context, resolved, @made)
-                        attempt\read_active := 0
+                        current\read_active := 1
+                        answer := reader(current\context, resolved, @made)
+                        current\read_active := 0
                     ---
             else:
-                @Produce: producer (cast: (@Produce) attempt\producer)
+                @Produce: producer (cast: (@Produce) current\producer)
                 if: producer = 0
                     answer := status\invalid
                 else:
-                    answer := producer(attempt\context, @made)
+                    answer := producer(current\context, @made)
                 ---
-            if: answer = 0 && (made = 0 || Retention\owner_value\read(attempt\owner, (cast: (@byte) made)) = 0)
+            if: answer = 0 && (made = 0 || Retention\owner_value\read(current\owner, (cast: (@byte) made)) = 0)
                 answer := status\invalid
             if: answer != 0
-                attempt\value_state := state\refused,
-                attempt\value_status := answer
+                current\value_state := state\refused,
+                current\value_status := answer
                 return: answer
-            attempt\value := made,
-            attempt\value_state := state\ready,
-            \output := made
+            current\value := made,
+            current\value_state := state\ready,
+            \destination := made
             return: status\ok
         # Resolving a place is cached, but it is not a read of that place.
         place:
-            if: attempt = 0 || output = 0 || ActualAttempt\arena_to_int\owner(attempt\owner) = 0
+            @ActualAttemptState: current attempt
+            @@: destination output
+            if: current = 0 || destination = 0 || ActualAttempt\arena_to_int\owner(current\owner) = 0
                 return: status\invalid
-            \output := 0
-            if: attempt\place_expression = 0
+            \destination := 0
+            if: current\place_expression = 0
                 return: status\invalid
-            if: attempt\place_state = state\busy || attempt\read_active != 0
+            if: current\place_state = state\busy || current\read_active != 0
                 return: status\reentrant
-            if: attempt\place_state = state\ready
-                \output := attempt\place
+            if: current\place_state = state\ready
+                \destination := current\place
                 return: status\ok
-            if: attempt\place_state = state\refused
-                return: attempt\place_status
-            @Produce: resolver (cast: (@Produce) attempt\resolver)
+            if: current\place_state = state\refused
+                return: current\place_status
+            @Produce: resolver (cast: (@Produce) current\resolver)
             if: resolver = 0
                 return: status\invalid
-            attempt\place_state := state\busy
+            current\place_state := state\busy
             @: made 0
-            int: answer resolver(attempt\context, @made)
+            int: answer resolver(current\context, @made)
             if: answer = 0 && made = 0
                 answer := status\invalid
             if: answer != 0
-                attempt\place_state := state\refused,
-                attempt\place_status := answer
+                current\place_state := state\refused,
+                current\place_status := answer
                 return: answer
-            attempt\place := made,
-            attempt\place_state := state\ready,
-            \output := made
+            current\place := made,
+            current\place_state := state\ready,
+            \destination := made
             return: status\ok
         ---
     attempt_output_to_int:
@@ -168,26 +173,28 @@ ActualAttempt:
         return: int
         # Each requested read is ordinary and returns the reader's own typed snapshot; earlier snapshots are untouched.
         read:
-            if: attempt = 0 || output = 0 || ActualAttempt\arena_to_int\owner(attempt\owner) = 0
+            @ActualAttemptState: current attempt
+            @@: destination output
+            if: current = 0 || destination = 0 || ActualAttempt\arena_to_int\owner(current\owner) = 0
                 return: status\invalid
-            \output := 0
-            if: attempt\read_active != 0 || attempt\value_state = state\busy || attempt\place_state = state\busy
+            \destination := 0
+            if: current\read_active != 0 || current\value_state = state\busy || current\place_state = state\busy
                 return: status\reentrant
-            @ReadPlace: reader (cast: (@ReadPlace) attempt\reader)
+            @ReadPlace: reader (cast: (@ReadPlace) current\reader)
             if: reader = 0
                 return: status\invalid
             @: resolved 0
-            int: answer ActualAttempt\attempt_output\place(attempt, @resolved)
+            int: answer ActualAttempt\attempt_output\place(current, @resolved)
             if: answer != 0
                 return: answer
-            attempt\read_active := 1
-            answer := reader(attempt\context, resolved, output)
-            attempt\read_active := 0
+            current\read_active := 1
+            answer := reader(current\context, resolved, destination)
+            current\read_active := 0
             if: answer != 0
-                \output := 0
+                \destination := 0
                 return: answer
-            if: \output = 0 || Retention\owner_value\read(attempt\owner, (cast: (@byte) \output)) = 0
-                \output := 0
+            if: \destination = 0 || Retention\owner_value\read(current\owner, (cast: (@byte) \destination)) = 0
+                \destination := 0
                 return: status\invalid
             return: status\ok
         ---

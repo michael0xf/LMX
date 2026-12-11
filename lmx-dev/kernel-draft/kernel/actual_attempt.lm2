@@ -44,6 +44,8 @@ ActualAttempt:
             # BODY is the retained source record itself, not a borrowed storage slot or native callback.
             if: source\body != 0 && source\body != (cast: (@) source\retained)
                 return: 0
+            if: source\place_expression != 0 && (source\resolver = 0 || source\reader = 0)
+                return: 0
             @ActualAttemptState: attempt (cast: (@ActualAttemptState) Memory\count_size\allocate(1U, sizeof(ActualAttemptState)))
             if: attempt = 0
                 return: 0
@@ -61,6 +63,8 @@ ActualAttempt:
             attempt\context := source\context,
             attempt\producer := source\producer,
             attempt\resolver := source\resolver,
+            attempt\reader := source\reader,
+            attempt\place_expression := source\place_expression,
             attempt\body := source\body
             return: attempt
         ---
@@ -72,7 +76,7 @@ ActualAttempt:
                 return: status\ok
             if: ActualAttempt\arena_to_int\owner(attempt\owner) = 0
                 return: status\invalid
-            if: attempt\value_state = state\busy || attempt\place_state = state\busy
+            if: attempt\value_state = state\busy || attempt\place_state = state\busy || attempt\read_active != 0
                 return: status\reentrant
             if: ExecutionRoots\arena_token\release(attempt\owner, attempt\root_token) != 0
                 return: status\invalid
@@ -88,19 +92,35 @@ ActualAttempt:
             if: attempt = 0 || output = 0 || ActualAttempt\arena_to_int\owner(attempt\owner) = 0
                 return: status\invalid
             \output := 0
-            if: attempt\value_state = state\busy
+            if: attempt\value_state = state\busy || attempt\place_state = state\busy || attempt\read_active != 0
                 return: status\reentrant
             if: attempt\value_state = state\ready
                 \output := attempt\value
                 return: status\ok
             if: attempt\value_state = state\refused
                 return: attempt\value_status
-            @Produce: producer (cast: (@Produce) attempt\producer)
-            if: producer = 0
-                return: status\invalid
             attempt\value_state := state\busy
             @: made 0
-            int: answer producer(attempt\context, @made)
+            int: answer 0
+            if: attempt\place_expression != 0
+                @: resolved 0
+                answer := ActualAttempt\attempt_output\place(attempt, @resolved)
+                if: answer = 0
+                    @ReadPlace: reader (cast: (@ReadPlace) attempt\reader)
+                    if: reader = 0
+                        answer := status\invalid
+                    else:
+                        attempt\read_active := 1
+                        answer := reader(attempt\context, resolved, @made)
+                        attempt\read_active := 0
+                    ---
+            else:
+                @Produce: producer (cast: (@Produce) attempt\producer)
+                if: producer = 0
+                    answer := status\invalid
+                else:
+                    answer := producer(attempt\context, @made)
+                ---
             if: answer = 0 && (made = 0 || Retention\owner_value\read(attempt\owner, (cast: (@byte) made)) = 0)
                 answer := status\invalid
             if: answer != 0
@@ -116,7 +136,9 @@ ActualAttempt:
             if: attempt = 0 || output = 0 || ActualAttempt\arena_to_int\owner(attempt\owner) = 0
                 return: status\invalid
             \output := 0
-            if: attempt\place_state = state\busy
+            if: attempt\place_expression = 0
+                return: status\invalid
+            if: attempt\place_state = state\busy || attempt\read_active != 0
                 return: status\reentrant
             if: attempt\place_state = state\ready
                 \output := attempt\place
@@ -140,21 +162,27 @@ ActualAttempt:
             \output := made
             return: status\ok
         ---
-    attempt_reader_output:
+    attempt_output_to_int:
         @ActualAttemptState: attempt
-        @ReadPlace: reader
         @@: output
         return: int
         # Each requested read is ordinary and returns the reader's own typed snapshot; earlier snapshots are untouched.
         read:
-            if: attempt = 0 || reader = 0 || output = 0 || ActualAttempt\arena_to_int\owner(attempt\owner) = 0
+            if: attempt = 0 || output = 0 || ActualAttempt\arena_to_int\owner(attempt\owner) = 0
                 return: status\invalid
             \output := 0
+            if: attempt\read_active != 0 || attempt\value_state = state\busy || attempt\place_state = state\busy
+                return: status\reentrant
+            @ReadPlace: reader (cast: (@ReadPlace) attempt\reader)
+            if: reader = 0
+                return: status\invalid
             @: resolved 0
             int: answer ActualAttempt\attempt_output\place(attempt, @resolved)
             if: answer != 0
                 return: answer
+            attempt\read_active := 1
             answer := reader(attempt\context, resolved, output)
+            attempt\read_active := 0
             if: answer != 0
                 \output := 0
                 return: answer
@@ -168,7 +196,7 @@ ActualAttempt:
         return: @
         # Fetching a BODY recipe does not run it; each execution is a separate consumer action.
         body:
-            if: attempt = 0 || ActualAttempt\arena_to_int\owner(attempt\owner) = 0
+            if: attempt = 0 || ActualAttempt\arena_to_int\owner(attempt\owner) = 0 || attempt\read_active != 0
                 return: 0
             return: attempt\body
         ---

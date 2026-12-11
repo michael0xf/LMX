@@ -900,6 +900,8 @@ layout:
         @: context
         @: producer
         @: resolver
+        @: reader
+        int: place_expression
         @: body
     ActualAttemptState:
         @KernelArena: owner
@@ -913,6 +915,8 @@ layout:
         @: context
         @: producer
         @: resolver
+        @: reader
+        int: place_expression
         @: body
         @: value
         @: place
@@ -920,6 +924,7 @@ layout:
         int: value_status
         int: place_state
         int: place_status
+        int: read_active
     # an input of the call being matched: its name, and whether an actual filled it
     ExpressionFormal:
         @lmx: name

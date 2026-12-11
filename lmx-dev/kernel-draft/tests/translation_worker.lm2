@@ -1,0 +1,118 @@
+include: "<stddef.h>"
+
+TranslationWorkerCheck:
+    arena_roots_entry_to_int:
+        @KernelArena: arena
+        @lmx: roots
+        @lmx: entry
+        return: int
+        refusal:
+            @lmx: platform TranslationCheck\arena_owner_word\field(arena entry "os")
+            @lmx: branch TranslationCheck\arena_owner_word\field(arena platform "linux")
+            @lmx: returned TranslationCheck\arena_owner_word\field(arena branch "return")
+            if: platform = 0 || branch = 0 || returned = 0
+                return: 1
+            @lmx: nodes Graph\arena_parent_count\create(arena 0 4U)
+            @lmx: entries Graph\arena_parent_count\create(arena 0 1U)
+            @lmx: target Names\arena_bytes_count\intern(arena "linux" 5U)
+            if: nodes = 0 || entries = 0 || target = 0
+                return: 1
+            @@: represented (cast: (@@) nodes\storage)
+            represented[0] := entry,
+            represented[1] := platform,
+            represented[2] := branch,
+            represented[3] := returned
+            size_t: one 1U
+            @@: ids (cast: (@@) entries\storage)
+            ids[0] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @one)
+            if: ids[0] = 0
+                return: 1
+            @lmx: result TranslationWorker\arena_result_roots_target_nodes_entries_to_ref_lmx\translate(arena arena roots target nodes entries)
+            if: result = 0 || TranslationWorkerCheck\arena_result_rule_to_int\matches(arena result "B1") = 0
+                return: 1
+            @@: fields (cast: (@@) result\storage)
+            @lmx: errors (cast: (@lmx) fields[1])
+            @@: rows (cast: (@@) errors\storage)
+            @lmx: diagnostic (cast: (@lmx) rows[0])
+            @@: details (cast: (@@) diagnostic\storage)
+            if: \(cast: (@size_t) details[1]) != 4U || \(cast: (@size_t) details[2]) != 0U || \(cast: (@int) details[3]) != 1
+                return: 1
+            return: 0
+    ---
+    arena_roots_keep_value_to_int:
+        @KernelArena: arena
+        @lmx: roots
+        @lmx: keep
+        @lmx: value
+        return: int
+        check:
+            @KernelArena: output Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+            if: output = 0
+                return: 1
+            int: result TranslationWorkerCheck\arena_output_roots_keep_value_to_int\check(arena output roots keep value)
+            if: Ownership\arena\release(output) != 0
+                return: 1
+            return: result
+    ---
+    arena_output_roots_keep_value_to_int:
+        @KernelArena: arena
+        @KernelArena: output
+        @lmx: roots
+        @lmx: keep
+        @lmx: value
+        return: int
+        check:
+            @lmx: nodes Graph\arena_parent_count\create(arena 0 2U)
+            @lmx: entries Graph\arena_parent_count\create(arena 0 3U)
+            if: nodes = 0 || entries = 0
+                return: 1
+            @@: represented (cast: (@@) nodes\storage)
+            represented[0] := keep,
+            represented[1] := value
+            size_t: one 1U
+            size_t: two 2U
+            @@: ids (cast: (@@) entries\storage)
+            ids[0] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @one)
+            ids[1] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @one)
+            ids[2] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @two)
+            if: ids[0] = 0 || ids[1] = 0 || ids[2] = 0
+                return: 1
+            @lmx: result TranslationWorker\arena_result_roots_target_nodes_entries_to_ref_lmx\translate(arena output roots 0 nodes entries)
+            if: result = 0 || TranslationWorkerCheck\arena_result_rule_to_int\matches(output result 0) = 0
+                return: 1
+            size_t: unknown 3U
+            ids[0] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @unknown)
+            result := TranslationWorker\arena_result_roots_target_nodes_entries_to_ref_lmx\translate(arena output roots 0 nodes entries)
+            if: result = 0 || TranslationWorkerCheck\arena_result_rule_to_int\matches(output result "entry_unknown") = 0
+                return: 1
+            represented[1] := keep
+            result := TranslationWorker\arena_result_roots_target_nodes_entries_to_ref_lmx\translate(arena output roots 0 nodes entries)
+            if: result = 0 || TranslationWorkerCheck\arena_result_rule_to_int\matches(output result "node_conflict") = 0
+                return: 1
+            return: 0
+    ---
+    arena_result_rule_to_int:
+        @KernelArena: arena
+        @lmx: result
+        @char: expected
+        return: int
+        matches:
+            if: result = 0 || length(result) != 2U
+                return: 0
+            @@: fields (cast: (@@) result\storage)
+            @lmx: errors (cast: (@lmx) fields[1])
+            if: errors = 0
+                return: 0
+            if: expected = 0
+                return: Records\value\type_of((cast: (@byte) fields[0])) = Types\arena_to_ref_lmx\characters(arena) && length(errors) = 0U
+            if: Records\value\type_of((cast: (@byte) fields[0])) != Types\arena_to_ref_lmx\absent_pointer(arena) || length(errors) != 1U
+                return: 0
+            @@: rows (cast: (@@) errors\storage)
+            @lmx: diagnostic (cast: (@lmx) rows[0])
+            if: diagnostic = 0 || length(diagnostic) = 0U
+                return: 0
+            @@: details (cast: (@@) diagnostic\storage)
+            @lmx: rule (cast: (@lmx) details[0])
+            if: rule = 0
+                return: 0
+            return: length(rule) = Memory\text\measure(expected) && Memory\left_right_count\compare(rule\storage expected length(rule)) = 0

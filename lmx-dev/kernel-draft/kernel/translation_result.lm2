@@ -54,7 +54,7 @@ TranslationResult:
                 return: 0
             @char: rule job\refusal\rule
             if: rule = 0
-                rule := "allocation"
+                rule := "translation_failed"
             details[0] := Literal\arena_bytes_count\text(arena rule Memory\text\measure(rule))
             details[1] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @container)
             details[2] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @index)

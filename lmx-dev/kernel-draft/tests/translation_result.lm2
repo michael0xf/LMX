@@ -140,4 +140,20 @@ TranslationResultCheck:
             @lmx: rule (cast: (@lmx) details[0])
             if: rule = 0 || length(rule) != 2U || Memory\left_right_count\compare(rule\storage "B1" 2U) != 0 || \(cast: (@size_t) details[1]) != 7U || \(cast: (@size_t) details[2]) != 2U || \(cast: (@int) details[3]) != 1
                 return: 14
+            job\refusal\rule := 0
+            refused := TranslationResult\arena_job_container_index_occurrence_to_ref_lmx\make(arena job 0U 0U 0)
+            if: refused = 0
+                return: 28
+            failed_fields := (cast: (@@) refused\storage)
+            errors := (cast: (@lmx) failed_fields[1])
+            if: errors = 0 || length(errors) != 1U
+                return: 29
+            rows := (cast: (@@) errors\storage)
+            diagnostic := (cast: (@lmx) rows[0])
+            if: diagnostic = 0 || length(diagnostic) != 4U
+                return: 30
+            details := (cast: (@@) diagnostic\storage)
+            rule := (cast: (@lmx) details[0])
+            if: rule = 0 || length(rule) != 18U || Memory\left_right_count\compare(rule\storage "translation_failed" 18U) != 0 || \(cast: (@int) details[3]) != 0
+                return: 31
             return: 0

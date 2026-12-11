@@ -1,0 +1,151 @@
+include: "<stddef.h>"
+include: "<stdint.h>"
+
+TranslationWorker:
+    arena_roots_nodes_to_int:
+        @KernelArena: arena
+        @lmx: roots
+        @lmx: nodes
+        return: int
+        admit:
+            @KernelArena: scratch Retention\arena_branch\arena_to_ref_KernelArena\open(arena)
+            if: scratch = 0
+                return: 1
+            @lmx: sets GraphTransfer\scratch_source_destination_eternal_roots\scratch_view_eternal_roots\expand(scratch arena roots)
+            int: refused 0
+            if: sets = 0
+                refused := 1
+            else:
+                @@: represented (cast: (@@) nodes\storage)
+                size_t: index 0U
+                while: index < length(nodes)
+                    if: GraphTransfer\sets_value\eternal(sets (cast: (@byte) represented[index])) = 0
+                        refused := 1
+                        break
+                    index += 1U
+            if: Ownership\arena\release(scratch) != 0
+                return: 1
+            return: refused
+    ---
+    arena_rule_to_ref_lmx:
+        @KernelArena: arena
+        @char: rule
+        return: @lmx
+        refused:
+            @TranslationJob: job (cast: (@TranslationJob) Memory\count_size\allocate(1U sizeof(TranslationJob)))
+            if: job = 0
+                return: 0
+            job\unit := LowerPlan\to_ref_unit\new(0 0)
+            job\refusal := (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            if: job\unit = 0 || job\refusal = 0
+                Translation\job\release(job)
+                return: 0
+            job\failed := 1,
+            job\refusal\rule := rule
+            @lmx: result TranslationResult\arena_job_container_index_occurrence_to_ref_lmx\make(arena job 0U 0U 0)
+            Translation\job\release(job)
+            return: result
+    ---
+    arena_result_roots_target_nodes_entries_to_ref_lmx:
+        @KernelArena: arena
+        @KernelArena: output
+        @lmx: roots
+        @lmx: target
+        @lmx: nodes
+        @lmx: entries
+        return: @lmx
+        translate:
+            if: arena = 0 || output = 0
+                return: 0
+            if: roots = 0 || nodes = 0 || entries = 0
+                return: TranslationWorker\arena_rule_to_ref_lmx\refused(output "request_incomplete")
+            if: Arena\arena_address\held_value(arena (cast: (@byte) roots)) = 0 || Arena\arena_address\held_value(arena (cast: (@byte) nodes)) = 0 || Arena\arena_address\held_value(arena (cast: (@byte) entries)) = 0
+                return: TranslationWorker\arena_rule_to_ref_lmx\refused(output "request_owner")
+            @lmx: structure Types\arena_to_ref_lmx\structure(arena)
+            if: Retention\owner_value\read(arena (cast: (@byte) roots)) != structure || Retention\owner_value\read(arena (cast: (@byte) nodes)) != structure || Retention\owner_value\read(arena (cast: (@byte) entries)) != structure
+                return: TranslationWorker\arena_rule_to_ref_lmx\refused(output "request_type")
+            if: target != 0
+                if: Arena\arena_address\held_value(arena (cast: (@byte) target)) = 0 || Retention\owner_value\read(arena (cast: (@byte) target)) != Types\arena_to_ref_lmx\characters(arena)
+                    return: TranslationWorker\arena_rule_to_ref_lmx\refused(output "target_invalid")
+            if: length(roots) > (cast: (size_t) -1) / sizeof(@) || length(nodes) > (cast: (size_t) -1) / sizeof(@) || length(entries) > (cast: (size_t) -1) / sizeof(@)
+                return: TranslationWorker\arena_rule_to_ref_lmx\refused(output "request_size")
+            if: length(roots) != 0U && Arena\arena_address_count\held(arena (cast: (@byte) roots\storage) length(roots) * sizeof(@)) = 0
+                return: TranslationWorker\arena_rule_to_ref_lmx\refused(output "roots_invalid")
+            if: length(nodes) != 0U && Arena\arena_address_count\held(arena (cast: (@byte) nodes\storage) length(nodes) * sizeof(@)) = 0
+                return: TranslationWorker\arena_rule_to_ref_lmx\refused(output "nodes_invalid")
+            if: length(entries) != 0U && Arena\arena_address_count\held(arena (cast: (@byte) entries\storage) length(entries) * sizeof(@)) = 0
+                return: TranslationWorker\arena_rule_to_ref_lmx\refused(output "entries_invalid")
+            @@: root_slots (cast: (@@) roots\storage)
+            size_t: root_index 0U
+            while: root_index < length(roots)
+                if: root_slots[root_index] = 0 || Arena\arena_address\held_value(arena (cast: (@byte) root_slots[root_index])) = 0 || Retention\owner_value\read(arena (cast: (@byte) root_slots[root_index])) != structure
+                    return: TranslationWorker\arena_rule_to_ref_lmx\refused(output "root_invalid")
+                root_index += 1U
+            @@: represented (cast: (@@) nodes\storage)
+            size_t: node_count length(nodes)
+            size_t: i 0U
+            while: i < node_count
+                @lmx: item (cast: (@lmx) represented[i])
+                if: item = 0 || Arena\arena_address\held_value(arena (cast: (@byte) item)) = 0 || Retention\owner_value\read(arena (cast: (@byte) item)) != structure
+                    return: TranslationWorker\arena_rule_to_ref_lmx\refused(output "node_invalid")
+                if: length(item) > (cast: (size_t) -1) / sizeof(@)
+                    return: TranslationWorker\arena_rule_to_ref_lmx\refused(output "node_invalid")
+                if: length(item) != 0U && Arena\arena_address_count\held(arena (cast: (@byte) item\storage) length(item) * sizeof(@)) = 0
+                    return: TranslationWorker\arena_rule_to_ref_lmx\refused(output "node_invalid")
+                size_t: before 0U
+                while: before < i
+                    if: represented[before] = represented[i]
+                        return: TranslationWorker\arena_rule_to_ref_lmx\refused(output "node_conflict")
+                    before += 1U
+                i += 1U
+            if: TranslationWorker\arena_roots_nodes_to_int\admit(arena roots nodes) != 0
+                return: TranslationWorker\arena_rule_to_ref_lmx\refused(output "request_fragment_unavailable")
+            size_t: count length(entries)
+            if: count > (cast: (size_t) -1) / sizeof(@)
+                return: TranslationWorker\arena_rule_to_ref_lmx\refused(output "request_size")
+            @@: selected 0
+            if: count != 0U
+                selected := (cast: (@@) Memory\count_size\allocate(count sizeof(@)))
+                if: selected = 0
+                    return: TranslationWorker\arena_rule_to_ref_lmx\refused(output "allocation")
+            @@: ids (cast: (@@) entries\storage)
+            i := 0U
+            while: i < count
+                if: ids[i] = 0 || Arena\arena_address\held_value(arena (cast: (@byte) ids[i])) = 0 || Retention\owner_value\read(arena (cast: (@byte) ids[i])) != Types\arena_to_ref_lmx\size(arena)
+                    Memory\address\free(selected)
+                    return: TranslationWorker\arena_rule_to_ref_lmx\refused(output "entry_invalid")
+                size_t: id \(cast: (@size_t) ids[i])
+                if: id = 0U || id > node_count
+                    Memory\address\free(selected)
+                    return: TranslationWorker\arena_rule_to_ref_lmx\refused(output "entry_unknown")
+                selected[i] := represented[id - 1U]
+                i += 1U
+            @TranslationJob: job Translation\arena_roots_target_entries_count_to_ref_job\open(arena roots target selected count)
+            Memory\address\free(selected)
+            if: job = 0
+                return: TranslationWorker\arena_rule_to_ref_lmx\refused(output "allocation")
+            int: outcome Translation\job_to_int\calls(job)
+            if: outcome = 0
+                outcome := Translation\job_to_int\finish(job)
+            size_t: container 0U
+            size_t: index 0U
+            int: occurrence 0
+            if: outcome != 0 && job\refusal\slot != 0
+                uintptr_t: address (cast: (uintptr_t) job\refusal\slot)
+                i := 0U
+                while: i < node_count
+                    @lmx: item (cast: (@lmx) represented[i])
+                    uintptr_t: beginning (cast: (uintptr_t) item\storage)
+                    if: beginning != 0U && address >= beginning && length(item) <= (cast: (size_t) -1) / sizeof(@)
+                        uintptr_t: offset address - beginning
+                        if: offset < length(item) * sizeof(@) && offset % sizeof(@) = 0U
+                            container := i + 1U,
+                            index := (cast: (size_t) (offset / sizeof(@))),
+                            occurrence := 1
+                            break
+                    i += 1U
+                if: occurrence = 0
+                    job\refusal\rule := "diagnostic_unmapped"
+            @lmx: result TranslationResult\arena_job_container_index_occurrence_to_ref_lmx\make(output job container index occurrence)
+            Translation\job\release(job)
+            return: result
